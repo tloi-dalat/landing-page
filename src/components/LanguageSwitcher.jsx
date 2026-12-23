@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { useGlassSwitch } from "@tahoangphuc111/liquid-glass/react";
-import { useLanguage } from "../i18n.jsx";
 
 const trackOptions = {
     engine: "css",
@@ -25,13 +24,12 @@ const gliderOptions = {
     sceneCanvas: null,
 };
 
-export default function LanguageSwitcher() {
-    const { lang, setLang, t } = useLanguage();
+export default function LanguageSwitcher({ value, onChange, ariaLabel }) {
     const switchRef = useRef(null);
 
     useGlassSwitch(switchRef, {
-        value: lang,
-        onChange: setLang,
+        value,
+        onChange,
         theme: "dark",
         chromaticAberration: false,
         trackOptions,
@@ -39,7 +37,7 @@ export default function LanguageSwitcher() {
     });
 
     return (
-        <div ref={switchRef} className="lg-switch footer-lang-toggle" role="tablist" aria-label={t("nav.langSelectorAria")}>
+        <div ref={switchRef} className="lg-switch footer-lang-toggle" role="tablist" aria-label={ariaLabel}>
             <button type="button" role="tab" className="lg-switch-item lang-toggle-btn" data-switch-value="vi" lang="vi">
                 <span className="lang-btn-text">Tiếng Việt</span>
             </button>

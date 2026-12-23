@@ -31,30 +31,17 @@ export function getLocalizedText(field, lang) {
 }
 
 export function LanguageProvider({ children }) {
-    const [lang, setLangState] = useState(getInitialLanguage);
-
-    const setLang = useCallback((nextLang) => {
-        if (nextLang === "vi" || nextLang === "en") {
-            setLangState(nextLang);
-        }
-    }, []);
+    const [lang, setLang] = useState(getInitialLanguage);
 
     const t = useCallback(
         (key) => messages[lang]?.[key] ?? messages.en?.[key] ?? messages.vi?.[key] ?? key,
         [lang],
     );
 
-    useLayoutEffect(() => {
-        const { pageTitle, pageDescription } = translations[lang];
-        document.documentElement.lang = lang;
-        document.title = pageTitle;
+    const { pageTitle, pageDescription } = translations[lang];
 
-        const metaTags = document.querySelectorAll(
-            'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]',
-        );
-        for (const tag of metaTags) {
-            tag.content = pageDescription;
-        }
+    useLayoutEffect(() => {
+        document.documentElement.lang = lang;
 
         try {
             localStorage.setItem("tloi_lang", lang);
@@ -65,6 +52,8 @@ export function LanguageProvider({ children }) {
 
     return (
         <LanguageContext.Provider value={value}>
+            <title>{pageTitle}</title>
+            <meta name="description" content={pageDescription} />
             {children}
         </LanguageContext.Provider>
     );

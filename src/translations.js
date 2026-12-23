@@ -23,8 +23,6 @@ export const translations = {
         team: {
             sectionTag: "Ban tổ chức",
             sectionTitle: "Đội ngũ TLOI",
-            errorMsg: "Có vẻ như danh sách thành viên đang đi đâu đó.",
-            retryBtn: "Thử lại",
         },
         footer: {
             desc: "Thang Long Da Lat Olympiad in Informatics. CLB Tin học Trường THPT Chuyên Thăng Long - Đà Lạt.",
@@ -63,8 +61,6 @@ export const translations = {
         team: {
             sectionTag: "The Team",
             sectionTitle: "The people behind TLOI",
-            errorMsg: "Looks like the team list went somewhere.",
-            retryBtn: "Retry",
         },
         footer: {
             desc: "Thang Long Da Lat Olympiad in Informatics. The Informatics Club of Thang Long High School for the Gifted, Da Lat.",

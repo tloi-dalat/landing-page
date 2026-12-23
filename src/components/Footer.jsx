@@ -2,7 +2,7 @@ import { useLanguage } from "../i18n.jsx";
 import LanguageSwitcher from "./LanguageSwitcher.jsx";
 
 export default function Footer() {
-    const { t } = useLanguage();
+    const { lang, setLang, t } = useLanguage();
 
     return (
         <footer id="contact">
@@ -39,7 +39,7 @@ export default function Footer() {
                     <p className="copyright">{t("footer.copyright")}</p>
 
                     <div className="footer-lang-wrapper">
-                        <LanguageSwitcher />
+                        <LanguageSwitcher value={lang} onChange={setLang} ariaLabel={t("nav.langSelectorAria")} />
                     </div>
                 </div>
             </div>

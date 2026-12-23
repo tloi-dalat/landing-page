@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Background from "./components/Background.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
@@ -20,12 +20,11 @@ function scrollToHashTarget() {
 
 export default function App() {
     const { t } = useLanguage();
+    const [tabHidden, setTabHidden] = useState(() => document.hidden);
 
     useEffect(() => {
-        const documentElement = document.documentElement;
-
         function syncTabVisibility() {
-            documentElement.classList.toggle("is-tab-hidden", document.hidden);
+            setTabHidden(document.hidden);
         }
 
         document.addEventListener("visibilitychange", syncTabVisibility);
@@ -35,17 +34,16 @@ export default function App() {
         return () => {
             document.removeEventListener("visibilitychange", syncTabVisibility);
             cancelAnimationFrame(hashFrame);
-            documentElement.classList.remove("is-tab-hidden");
         };
     }, []);
 
     return (
         <>
             <a href="#main-content" className="skip-link">{t("nav.skipLink")}</a>
-            <Background />
+            <Background tabHidden={tabHidden} />
             <Navbar />
             <main id="main-content" tabIndex={-1}>
-                <Hero />
+                <Hero tabHidden={tabHidden} />
                 <Team />
             </main>
             <Footer />
