@@ -1,0 +1,24 @@
+{
+    "name": "about-tloi",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "About page for TLOI - Thang Long Da Lat Olympiad in Informatics",
+    "scripts": {
+        "dev": "vite --host 0.0.0.0 --port 8000",
+        "build": "vite build",
+        "preview": "vite preview --host 0.0.0.0 --port 8000"
+    },
+    "dependencies": {
+        "@tahoangphuc111/liquid-glass": "0.6.1",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-react": "^6.3.0",
+        "vite": "^8.3.8"
+    },
+    "engines": {
+        "node": ">=22.12.0"
+    }
+}
